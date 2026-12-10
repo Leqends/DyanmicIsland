@@ -1,0 +1,41 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;h++;hm;inl;inc;ipp;xsd</Extensions>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="src\App.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\ControlPanel.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\EditorOverlay.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\AudioVisualizer.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\FramePacer.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\Graphics.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\IslandRenderer.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\IslandWindow.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\main.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\MediaService.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\Monitors.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\Settings.cpp"><Filter>Source Files</Filter></ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="src\App.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="src\Common.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="src\ControlPanel.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="src\EditorOverlay.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="src\AudioVisualizer.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="src\FramePacer.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="src\Graphics.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="src\IslandRenderer.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="src\IslandWindow.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="src\MediaService.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="src\Monitors.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="src\Settings.h"><Filter>Header Files</Filter></ClInclude>
+  </ItemGroup>
+</Project>

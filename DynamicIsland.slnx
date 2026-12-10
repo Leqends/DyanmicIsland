@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="DynamicIsland.vcxproj" Id="2844e4ea-a6c6-4b85-8ab1-63dfdacaa1e6" />
+</Solution>

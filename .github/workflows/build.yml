@@ -1,0 +1,67 @@
+name: Build Dynamic Island
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    name: Windows (x64)
+    runs-on: windows-latest
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Build Windows application
+        run: >-
+          msbuild DynamicIsland.vcxproj
+          /t:Build
+          /p:Configuration=Release
+          /p:Platform=x64
+          /m
+          /v:minimal
+
+      - name: Upload Windows artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: DynamicIsland-windows-x64
+          path: x64/Release/DynamicIsland.exe
+          if-no-files-found: error
+
+  macos:
+    name: macOS
+    runs-on: macos-latest
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Build macOS package
+        working-directory: macOS
+        run: swift build -c release
+
+      - name: Collect macOS artifact
+        working-directory: macOS
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts
+          binary="$(find .build -type f -name DynamicIslandMac -perm -111 | head -n 1)"
+          test -n "$binary"
+          cp "$binary" artifacts/DynamicIslandMac
+
+      - name: Upload macOS artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: DynamicIsland-macos
+          path: macOS/artifacts/DynamicIslandMac
+          if-no-files-found: error
