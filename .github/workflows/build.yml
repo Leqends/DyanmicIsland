@@ -45,23 +45,65 @@ jobs:
       - name: Check out source
         uses: actions/checkout@v4
 
-      - name: Build macOS package
+      - name: Build macOS executable
         working-directory: macOS
         run: swift build -c release
 
-      - name: Collect macOS artifact
+      - name: Package macOS app and DMG
         working-directory: macOS
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p artifacts
-          binary="$(find .build -type f -name DynamicIslandMac -perm -111 | head -n 1)"
-          test -n "$binary"
-          cp "$binary" artifacts/DynamicIslandMac
+          rm -rf artifacts dmg-staging
+          mkdir -p artifacts dmg-staging/DynamicIsland.app/Contents/MacOS
 
-      - name: Upload macOS artifact
+          binary="$(swift build -c release --show-bin-path)/DynamicIslandMac"
+          test -x "$binary"
+          cp "$binary" dmg-staging/DynamicIsland.app/Contents/MacOS/DynamicIslandMac
+
+          cat > dmg-staging/DynamicIsland.app/Contents/Info.plist <<'PLIST'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>CFBundleDisplayName</key>
+            <string>Dynamic Island</string>
+            <key>CFBundleExecutable</key>
+            <string>DynamicIslandMac</string>
+            <key>CFBundleIdentifier</key>
+            <string>com.dynamicisland.mac</string>
+            <key>CFBundleName</key>
+            <string>Dynamic Island</string>
+            <key>CFBundlePackageType</key>
+            <string>APPL</string>
+            <key>CFBundleShortVersionString</key>
+            <string>1.0.0</string>
+            <key>CFBundleVersion</key>
+            <string>${GITHUB_RUN_NUMBER}</string>
+            <key>LSMinimumSystemVersion</key>
+            <string>13.0</string>
+            <key>LSUIElement</key>
+            <true/>
+            <key>NSHighResolutionCapable</key>
+            <true/>
+          </dict>
+          </plist>
+          PLIST
+
+          # Ad-hoc signing makes the bundle internally consistent while keeping
+          # the artifact usable without an Apple Developer certificate.
+          codesign --force --deep --sign - dmg-staging/DynamicIsland.app
+          ln -s /Applications dmg-staging/Applications
+          hdiutil create \
+            -volname "Dynamic Island" \
+            -srcfolder dmg-staging \
+            -ov \
+            -format UDZO \
+            artifacts/DynamicIsland-macos.dmg
+
+      - name: Upload macOS DMG
         uses: actions/upload-artifact@v4
         with:
-          name: DynamicIsland-macos
-          path: macOS/artifacts/DynamicIslandMac
+          name: DynamicIsland-macos-dmg
+          path: macOS/artifacts/DynamicIsland-macos.dmg
           if-no-files-found: error
